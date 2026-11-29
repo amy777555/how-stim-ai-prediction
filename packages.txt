@@ -1,0 +1,5 @@
+ffmpeg
+cmake
+build-essential
+git
+curl
