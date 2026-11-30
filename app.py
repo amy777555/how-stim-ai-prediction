@@ -127,17 +127,21 @@ if result is not None:
     if "prediction" in result:
 
         st.subheader("Predicted sensory intensity")
+        st.caption(
+            "Classification is based on the two visual "
+            "features selected through grouped cross-validation."
+        )
 
         label = result["prediction"]
 
         if label == "low":
-            st.success("LOW INTENSITY")
+            st.info("LOW INTENSITY")
 
         elif label == "medium":
-            st.warning("MEDIUM INTENSITY")
+            st.info("MEDIUM INTENSITY")
 
         else:
-            st.error("HIGH INTENSITY")
+            st.info("HIGH INTENSITY")
 
         st.subheader("Classification probabilities")
 
@@ -164,7 +168,7 @@ if result is not None:
 
             st.write(
                 "Selected model:",
-                result["model_name"],
+                "Multinomial Logistic Regression (Visual Only)",
             )
 
             st.write(
@@ -180,7 +184,10 @@ if result is not None:
             st.write("Features used by classifier:")
 
             for feature in result["model_features"]:
-                st.write(feature)
+                st.write({
+                    "cuts_per_minute": "Shot transitions per minute",
+                    "mean_visual_change": "Mean visual change",
+                }.get(feature, feature))
 
     else:
         st.info(
@@ -205,6 +212,10 @@ if result is not None:
     )
 
     st.subheader("Audio characteristics")
+    st.caption(
+        "These measurements are provided for descriptive "
+        "analysis and are not used by the selected classifier."
+    )
 
     first, second = st.columns(2)
 
